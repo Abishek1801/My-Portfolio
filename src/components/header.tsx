@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Github, Linkedin } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
   { href: "/#projects", label: "projects" },
@@ -12,6 +13,11 @@ const NAV_LINKS = [
 ] as const;
 
 export function Header() {
+  const pathname = usePathname();
+
+  // The 3D world is full screen and will get its own menu.
+  if (pathname === "/world") return null;
+
   return (
     <motion.header
       initial={{ opacity: 0, y: -16 }}
